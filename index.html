@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic JS Foundation & EMS Dashboard</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        header h1 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                grid-template-columns: 1fr 1fr;
+            }
+            .full-width {
+                grid-column: span 2;
+            }
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: var(--primary);
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        button.btn-danger {
+            background-color: var(--danger);
+        }
+        button.btn-danger:hover {
+            background-color: #b91c1c;
+        }
+
+        .output-box {
+            margin-top: 15px;
+            background: #0f172a;
+            color: #38bdf8;
+            padding: 12px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            min-height: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        .ems-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .ems-layout {
+                grid-template-columns: 350px 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Dynamic JavaScript Playground</h1>
+        <p>All exercises accept fully dynamic inputs from the form controls below.</p>
+    </header>
+
+    <main class="container">
+
+        <div class="card">
+            <h3>1. Employee Salary</h3>
+            <div class="form-group">
+                <label>Monthly Salary (₹)</label>
+                <input type="number" id="q1-input" value="45000">
+            </div>
+            <button onclick="runQ1()">Calculate Yearly Salary</button>
+            <div class="output-box" id="out-q1">Yearly Salary : ₹540000</div>
+        </div>
+
+        <div class="card">
+            <h3>2. Student Pass or Fail</h3>
+            <div class="form-group">
+                <label>Marks Scored</label>
+                <input type="number" id="q2-input" value="72">
+            </div>
+            <button onclick="runQ2()">Check Result</button>
+            <div class="output-box" id="out-q2">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>3. Food Bill</h3>
+            <div class="form-group">
+                <label>Burger Price (₹)</label>
+                <input type="number" id="q3-price" value="180">
+                <label>Quantity</label>
+                <input type="number" id="q3-qty" value="3">
+            </div>
+            <button onclick="runQ3()">Calculate Bill</button>
+            <div class="output-box" id="out-q3">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>4. Welcome Employee</h3>
+            <div class="form-group">
+                <label>Employee Name</label>
+                <input type="text" id="q4-name" value="Naveen">
+                <label>Department</label>
+                <input type="text" id="q4-dept" value="Development">
+            </div>
+            <button onclick="runQ4()">Generate Welcome</button>
+            <div class="output-box" id="out-q4">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>5. Shopping Discount</h3>
+            <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" id="q5-price" value="5000">
+                <label>Discount (₹)</label>
+                <input type="number" id="q5-disc" value="500">
+            </div>
+            <button onclick="runQ5()">Calculate Final Amount</button>
+            <div class="output-box" id="out-q5">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>6. Company Login (Callbacks)</h3>
+            <div class="form-group">
+                <label>Custom Success Message</label>
+                <input type="text" id="q6-msg" value="Login Successful">
+            </div>
+            <button onclick="runQ6()">Trigger Callback</button>
+            <div class="output-box" id="out-q6">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>7. Food Delivery (Higher Order Function)</h3>
+            <div class="form-group">
+                <label>Comma-Separated Tracking Steps</label>
+                <input type="text" id="q7-steps" value="Order Received, Preparing Food, Out for Delivery, Delivered">
+            </div>
+            <button onclick="runQ7()">Run Pipeline</button>
+            <div class="output-box" id="out-q7">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>8. Lucky Draw (Generator Function)</h3>
+            <div class="form-group">
+                <label>Comma-Separated Coupons Pool</label>
+                <input type="text" id="q8-pool" value="10%, 20%, 50%, Better Luck Next Time">
+            </div>
+            <button onclick="runQ8()">Draw Next Coupon</button>
+            <div class="output-box" id="out-q8">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>9. Employee Bonus (Currying)</h3>
+            <div class="form-group">
+                <label>Base Salary</label>
+                <input type="number" id="q9-base" value="50000">
+                <label>Bonus Allowance</label>
+                <input type="number" id="q9-bonus" value="5000">
+            </div>
+            <button onclick="runQ9()">Run Curried Function</button>
+            <div class="output-box" id="out-q9">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>10. Merge Personal & Office (Spread)</h3>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="q10-name" value="Naveen">
+                <label>City</label>
+                <input type="text" id="q10-city" value="Chennai">
+                <label>Office ID</label>
+                <input type="number" id="q10-id" value="101">
+            </div>
+            <button onclick="runQ10()">Merge Objects</button>
+            <div class="output-box" id="out-q10">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>11. Merge Shopping Carts (Spread)</h3>
+            <div class="form-group">
+                <label>Cart 1 (Comma-separated)</label>
+                <input type="text" id="q11-c1" value="Mobile, Laptop">
+                <label>Cart 2 (Comma-separated)</label>
+                <input type="text" id="q11-c2" value="Headphone, Watch">
+            </div>
+            <button onclick="runQ11()">Merge Carts</button>
+            <div class="output-box" id="out-q11">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>12. Rest Operator Dynamic Calculation</h3>
+            <div class="form-group">
+                <label>Student Name</label>
+                <input type="text" id="q12-name" value="Naveen">
+                <label>Marks (Comma-separated numbers)</label>
+                <input type="text" id="q12-marks" value="90, 85, 88, 95">
+            </div>
+            <button onclick="runQ12()">Calculate Statistics</button>
+            <div class="output-box" id="out-q12">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>13. Object Destructuring</h3>
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" id="q13-name" value="Laptop">
+                <label>Price</label>
+                <input type="number" id="q13-price" value="65000">
+                <label>Brand</label>
+                <input type="text" id="q13-brand" value="Dell">
+            </div>
+            <button onclick="runQ13()">Destructure Object</button>
+            <div class="output-box" id="out-q13">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>14. Array Destructuring</h3>
+            <div class="form-group">
+                <label>Raw Data (ID, Name, City, Phone sequential split)</label>
+                <input type="text" id="q14-raw" value="101, Naveen, Chennai, 9876543210">
+            </div>
+            <button onclick="runQ14()">Destructure Array</button>
+            <div class="output-box" id="out-q14">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>15. Push Product Element</h3>
+            <div class="form-group">
+                <label>Item to append</label>
+                <input type="text" id="q15-item" value="Headphone">
+            </div>
+            <button onclick="runQ15()">Push Product</button>
+            <div class="output-box" id="out-q15">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>16. Pop Element Out</h3>
+            <div class="form-group">
+                <label>Current Array State (Comma-separated)</label>
+                <input type="text" id="q16-state" value="Mobile, Laptop, Headphone">
+            </div>
+            <button onclick="runQ16()">Pop Last Product</button>
+            <div class="output-box" id="out-q16">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>17. Splice In-Place Array Edit</h3>
+            <div class="form-group">
+                <label>Target to find and replace</label>
+                <input type="text" id="q17-target" value="John">
+                <label>New replacement value</label>
+                <input type="text" id="q17-new" value="Naveen">
+            </div>
+            <button onclick="runQ17()">Run Splice Replacement</button>
+            <div class="output-box" id="out-q17">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>18. Array Includes Search</h3>
+            <div class="form-group">
+                <label>Query word to find</label>
+                <input type="text" id="q18-query" value="Laptop">
+            </div>
+            <button onclick="runQ18()">Check Availability</button>
+            <div class="output-box" id="out-q18">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>19. Numerical Array Sorting</h3>
+            <div class="form-group">
+                <label>Salaries (Comma-separated numbers)</label>
+                <input type="text" id="q19-salaries" value="25000, 45000, 30000, 70000">
+            </div>
+            <button onclick="runQ19()">Sort Low to High</button>
+            <div class="output-box" id="out-q19">Outputs will appear here...</div>
+        </div>
+
+        <div class="card">
+            <h3>20. Reverse Order Display</h3>
+            <div class="form-group">
+                <label>Messages (Comma-separated strings)</label>
+                <input type="text" id="q20-msgs" value="Hi, Hello, How are you?, Good Morning">
+            </div>
+            <button onclick="runQ20()">Reverse Array Order</button>
+            <div class="output-box" id="out-q20">Outputs will appear here...</div>
+        </div>
+
+
+        <div class="card full-width" style="margin-top: 20px;">
+            <h2 style="color: var(--primary); margin-bottom: 15px; border-bottom: 2px solid var(--primary); padding-bottom: 8px;">
+                ⭐ Bonus Team Challenge: Employee Management System (EMS)
+            </h2>
+            
+            <div class="ems-layout">
+                <div style="background: #f1f5f9; padding: 15px; border-radius: 6px;">
+                    <h4 style="margin-bottom: 10px;">Control Panel</h4>
+                    <div class="form-group">
+                        <label>ID</label>
+                        <input type="number" id="ems-id" placeholder="e.g. 101">
+                    </div>
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="ems-name" placeholder="Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Department</label>
+                        <input type="text" id="ems-dept" placeholder="Department">
+                    </div>
+                    <div class="form-group">
+                        <label>Base Salary (₹)</label>
+                        <input type="number" id="ems-salary" placeholder="Salary">
+                    </div>
+                    <button onclick="emsAdd()" style="margin-bottom: 15px; background-color: var(--success);">Add / Save Employee</button>
+                    
+                    <hr style="margin: 15px 0; border: 0; border-top: 1px solid var(--border);">
+
+                    <div class="form-group">
+                        <label>Action Target Input Field</label>
+                        <input type="text" id="ems-query" placeholder="Enter ID or Name tracking field">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 8px;">
+                        <button onclick="emsSearchId()">Find ID</button>
+                        <button onclick="emsSearchName()">Find Name</button>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 8px;">
+                        <button onclick="emsCalcBonus()">Calc Bonus (+5k)</button>
+                        <button onclick="emsSortSalary()" style="background-color: #475569;">Sort Salary</button>
+                    </div>
+                    <button onclick="emsRemove()" class="btn-danger">Remove Employee</button>
+                </div>
+
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h4 style="margin-bottom: 5px;">Database Records Live View</h4>
+                        <button onclick="emsRefreshTable()" style="width: auto; padding: 5px 10px; background: #64748b;">Reload List</button>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table id="ems-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Department</th>
+                                    <th>Salary</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <h4 style="margin-top: 20px; margin-bottom: 5px;">System Console Log Output</h4>
+                    <div class="output-box" id="ems-console" style="min-height: 120px; background-color: #020617; color: #10b981;">System initialized.</div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="javascript.js"></script>
+</body>
+</html>
